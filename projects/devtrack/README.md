@@ -9,7 +9,7 @@ DevTrack is a full-stack project management application with a REST API and a Re
 - Project creation, visibility-aware listing, detail lookup, editing, admin deletion, pagination and search
 - Project membership and task assignment restricted to project participants
 - Task assignees can update progress status; only the task creator or an admin can edit task details
-- Task creation, listing, status/priority updates and assignment
+- Task creation, project-member visibility, status/priority updates and assignment
 - Client create/list/update and admin delete endpoints
 - React dashboard with login/register, project/task/client views and responsive styling
 - Security headers, configurable CORS, JSON request-size limit and authentication rate limiting
@@ -48,7 +48,7 @@ The admin setup script creates the account or promotes the matching existing acc
 
 ## Tests
 
-Run `npm test` from the backend directory. Model validation tests run without a database; API integration tests start an isolated in-memory MongoDB instance and exercise registration, role enforcement, admin-only member listing, project visibility, project membership changes (including access revocation and invalid-member rejection), task assignment, assignee status-only updates and rejection of assignee task-detail edits.
+Run `npm test` from the backend directory. Model validation tests run without a database; API integration tests start an isolated in-memory MongoDB instance and exercise registration, role enforcement, admin-only member listing, project visibility, project membership changes (including access revocation and invalid-member rejection), shared task visibility for project members, task assignment, assignee status-only updates and rejection of assignee task-detail edits.
 
 ## API overview
 
@@ -63,7 +63,7 @@ Run `npm test` from the backend directory. Model validation tests run without a 
 | GET | `/api/projects/:id` | Signed in | Get a visible project |
 | PATCH | `/api/projects/:id` | Project creator/admin | Update project |
 | DELETE | `/api/projects/:id` | Admin | Delete project and its tasks |
-| GET | `/api/tasks` | Signed in | List visible tasks |
+| GET | `/api/tasks` | Signed in | List tasks in projects visible to the account |
 | POST | `/api/tasks` | Signed in | Create a task in a visible project |
 | PATCH | `/api/tasks/:id` | Creator/admin; assignee can update status only | Update task |
 | GET | `/api/users` | Admin | List workspace members for project assignment |
