@@ -37,7 +37,7 @@ jobs:
           node-version: "20"
       - name: Install DevTrack dependencies
         run: npm install --no-audit --no-fund
-      - name: Run DevTrack model tests
+      - name: Run DevTrack model and API integration tests
         run: npm test
 
   devtrack-frontend-build:
@@ -54,3 +54,10 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Build React frontend
         run: npm run build
+
+  devtrack-docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build DevTrack API container
+        run: docker build --file projects/devtrack/Dockerfile --tag devtrack-api:ci .
