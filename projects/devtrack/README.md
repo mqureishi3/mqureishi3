@@ -47,7 +47,7 @@ The admin setup script creates the account or promotes the matching existing acc
 
 ## Tests
 
-Run `npm test` from the backend directory. Model validation tests run without a database; API integration tests start an isolated in-memory MongoDB instance and exercise registration, role enforcement, project visibility, task assignment and task updates.
+Run `npm test` from the backend directory. Model validation tests run without a database; API integration tests start an isolated in-memory MongoDB instance and exercise registration, role enforcement, admin-only member listing, project visibility, project membership changes (including access revocation and invalid-member rejection), task assignment and task updates.
 
 ## API overview
 
