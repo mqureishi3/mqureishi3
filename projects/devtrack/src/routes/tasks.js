@@ -30,7 +30,6 @@ router.get("/", async (req, res, next) => {
       if (!["todo", "in-progress", "done"].includes(req.query.status)) return res.status(400).json({ message: "Invalid task status." });
       filter.status = req.query.status;
     }
-    if (req.user.role !== "admin") filter.$or = [{ assignedTo: req.user._id }, { createdBy: req.user._id }];
     const items = await Task.find(filter).populate("project", "name status")
       .populate("assignedTo", "name email").populate("createdBy", "name email")
       .sort({ createdAt: -1 }).limit(100);
