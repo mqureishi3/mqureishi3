@@ -15,10 +15,7 @@ services:
       - key: MONGODB_URI
         sync: false
       - key: CLIENT_ORIGIN
-        fromService:
-          type: web
-          name: devtrack-web
-          property: host
+        value: https://devtrack-web.onrender.com
 
   - type: web
     name: devtrack-web
