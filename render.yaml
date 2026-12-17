@@ -2,6 +2,7 @@ services:
   - type: web
     name: devtrack-api
     runtime: docker
+    plan: free
     dockerfilePath: ./projects/devtrack/Dockerfile
     dockerContext: .
     healthCheckPath: /api/health
