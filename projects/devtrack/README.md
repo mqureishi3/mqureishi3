@@ -24,7 +24,7 @@ DevTrack is a portfolio-grade project management application. The REST API is be
 
 - **Backend:** Node.js 20+, Express 4, MongoDB, Mongoose
 - **Authentication:** JSON Web Tokens and bcrypt
-- **Frontend (planned):** React
+- **Frontend:** React 18, Vite
 
 ## Local setup
 
@@ -74,7 +74,7 @@ Authorization: Bearer <token>
 
 ## Project status
 
-**In progress — backend foundation.** The frontend, client module, assignment workflow, integration test suite and deployment are not complete. No live deployment is claimed.
+**In progress — backend foundation.** The frontend has an initial working UI; automated browser tests, authenticated API integration tests, deployment configuration and a hosted demo are still outstanding. No live deployment is claimed.
 
 ## License
 
