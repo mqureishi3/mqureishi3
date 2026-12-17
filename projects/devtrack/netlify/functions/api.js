@@ -1,7 +1,7 @@
 const serverless = require("serverless-http");
 const mongoose = require("mongoose");
-const app = require("../src/app");
-const connectDatabase = require("../src/config/db");
+const app = require("../../src/app");
+const connectDatabase = require("../../src/config/db");
 
 let connectionPromise;
 const ensureDatabase = async () => {
