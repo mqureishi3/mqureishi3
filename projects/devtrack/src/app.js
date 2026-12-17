@@ -4,6 +4,7 @@ const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 const authRoutes = require("./routes/auth");
 const projectRoutes = require("./routes/projects");
+const taskRoutes = require("./routes/tasks");
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.use("/api/auth", rateLimit({
   legacyHeaders: false
 }), authRoutes);
 app.use("/api/projects", projectRoutes);
+app.use("/api/tasks", taskRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ message: `Route not found: ${req.method} ${req.path}` });
