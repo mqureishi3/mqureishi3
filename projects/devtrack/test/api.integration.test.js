@@ -92,12 +92,21 @@ test("authenticated API flows enforce roles, project visibility and task assignm
   assert.equal(taskResponse.status, 201);
   assert.equal(taskResponse.body.task.assignedTo.toString(), memberId.toString());
 
+  const sharedTaskResponse = await request(app)
+    .post("/api/tasks")
+    .set("Authorization", "Bearer " + adminToken)
+    .send({ title: "Shared planning task", projectId });
+  assert.equal(sharedTaskResponse.status, 201);
+
   const memberTasks = await request(app)
     .get("/api/tasks")
     .set("Authorization", "Bearer " + memberToken);
   assert.equal(memberTasks.status, 200);
-  assert.equal(memberTasks.body.items.length, 1);
-  assert.equal(memberTasks.body.items[0].title, "Verify API workflow");
+  assert.equal(memberTasks.body.items.length, 2);
+  assert.deepEqual(
+    memberTasks.body.items.map(item => item.title).sort(),
+    ["Shared planning task", "Verify API workflow"]
+  );
 
   const memberUpdatesOwnAssignedTask = await request(app)
     .patch("/api/tasks/" + taskResponse.body.task._id)
