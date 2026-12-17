@@ -106,6 +106,14 @@ test("authenticated API flows enforce roles, project visibility and task assignm
   assert.equal(memberUpdatesOwnAssignedTask.status, 200);
   assert.equal(memberUpdatesOwnAssignedTask.body.task.status, "in-progress");
 
+  const assigneeCannotEditTaskDetails = await request(app)
+    .patch("/api/tasks/" + taskResponse.body.task._id)
+    .set("Authorization", "Bearer " + memberToken)
+    .send({ title: "Changed by assignee" });
+  assert.equal(assigneeCannotEditTaskDetails.status, 403);
+  const taskAfterForbiddenEdit = await Task.findById(taskResponse.body.task._id);
+  assert.equal(taskAfterForbiddenEdit.title, "Verify API workflow");
+
   const secondRegistration = await request(app).post("/api/auth/register").send({
     name: "Second Member",
     email: "second-member@example.test",
