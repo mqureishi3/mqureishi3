@@ -74,6 +74,20 @@ Run `npm test` from the backend directory. Model validation tests run without a 
 
 Protected endpoints expect `Authorization: Bearer <token>`.
 
+## Access rules
+
+- Administrators can view workspace projects and tasks, create projects, manage members, and delete projects and clients.
+- Project creators can edit their projects. Project members can view the projects and all tasks inside them.
+- A task creator or administrator can edit task details and assignment. An assignee can update task status, but cannot change the task's details.
+- Members can only access projects they created or belong to. Client records are scoped to their creator for members; administrators can view all clients.
+
+## Known limitations
+
+- Project deletion and its task cleanup are separate database operations, not an atomic transaction. A cleanup failure could leave orphaned task records; use a replica-set-backed transaction before treating this as production-ready.
+- There is no email verification, password-reset flow, or refresh-token rotation.
+- The browser currently stores the access token in `localStorage`. This is acceptable only as a portfolio-demo trade-off; a production session design should use a carefully configured secure, HttpOnly cookie and CSRF protection.
+- Automated checks cover models, API integration, the frontend production build, and the API container build. There are no browser-based end-to-end tests yet.
+
 ## Free-tier deployment (no paid services)
 
 The repository includes a Render Blueprint at the root. The API service is explicitly pinned to Render's **Free** compute plan; the frontend is a free static site.
@@ -90,7 +104,7 @@ The blueprint is deployment configuration only; it does not mean a live service 
 
 ## Project status
 
-**Portfolio project — active development.** The API and initial React client are implemented, and automated checks cover core model and API behavior. A hosted deployment, production security review, browser end-to-end tests and live demo are not yet available. The frontend currently stores the JWT in localStorage; review the session strategy and deployment configuration before production use.
+**Portfolio project — active development.** The API and React client are implemented, and automated checks cover core model/API behavior plus frontend and container builds. A hosted deployment, browser end-to-end tests, and production security review are not yet available. Review the known limitations before any real-world use.
 
 ## License
 
