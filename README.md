@@ -7,7 +7,7 @@
 I enjoy turning ideas into practical software, exploring how systems work, and building projects that solve real problems.
 
 [![GitHub](https://img.shields.io/badge/GitHub-mqureishi3-181717?style=for-the-badge&logo=github)](https://github.com/mqureishi3)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/maaz-qureishi-348066206/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/maaz-qureshi-348066206/)
 
 </div>
 
@@ -46,17 +46,19 @@ I enjoy turning ideas into practical software, exploring how systems work, and b
 
 | Project | What it demonstrates | Tech |
 |---|---|---|
+| [DevTrack](./projects/devtrack/) | REST API foundation with JWT authentication, role-aware access, MongoDB models, projects, and tasks — currently in development | Node.js, Express, MongoDB |
 | [Bilingual Mini Language](./projects/bilingual-mini-language/) | Tokenization, command parsing, validation, and code generation for English and Roman Urdu commands | C++ |
 | [TaskFlow CLI](./projects/taskflow-cli/) | Persistent CRUD application, input validation, SQLite, and automated tests | Python, SQLite |
 | [Retail Database Lab](./projects/retail-database-lab/) | Relational schema, joins, indexes, transactions, stored procedures, and triggers | SQL Server / T-SQL |
 
-Each project includes setup instructions and an explanation of its design and scope.
+Each project includes setup instructions and an explanation of its design and scope. DevTrack is an active work in progress.
 
 ## Current Learning Focus
 
 - Data structures and algorithms
 - Object-oriented programming and clean code
 - REST APIs and full-stack application architecture
+- React, Node.js, and MongoDB
 - Relational database design and query optimization
 - Testing, debugging, and version control
 
