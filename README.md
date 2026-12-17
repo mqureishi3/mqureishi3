@@ -1,40 +1,56 @@
 # Maaz Qureishi
 
-**BS Computer Science student at Iqra University** · Software development
+<p align="center">
+  <strong>BS Computer Science Student · Aspiring Full-Stack Developer</strong><br/>
+  I build practical software projects and learn by designing, implementing, testing, and improving them.
+</p>
 
-I'm a CS student working on practical software projects to strengthen my programming, database, and full-stack development skills. I learn by building, testing, and improving small applications rather than collecting tutorial projects.
+<p align="center">
+  <a href="https://www.linkedin.com/in/maaz-qureshi-348066206/">LinkedIn</a> ·
+  <a href="https://github.com/mqureishi3">GitHub</a>
+</p>
 
-- Expected graduation: 2027
-- Current focus: JavaScript, React, Node.js, REST APIs, MongoDB, SQL, and software testing
-- Interested in junior software development and internship opportunities
+---
 
-[GitHub](https://github.com/mqureishi3) · [LinkedIn](https://www.linkedin.com/in/maaz-qureshi-348066206/)
+## 👨‍💻 About
 
-## Selected projects
+- 🎓 BS Computer Science student at Iqra University
+- 📅 Expected graduation: 2027
+- 🌱 Currently strengthening my skills in web development, APIs, databases, and software testing
+- 🎯 Interested in junior software development and internship opportunities
 
-| Project | What I've built / explored | Technologies |
+## 🧰 Technologies
+
+**Languages**  
+\`C++\` \`Python\` \`JavaScript\` \`SQL\`
+
+**Web development**  
+\`HTML\` \`CSS\` \`React\` \`Node.js\` \`Express\`
+
+**Databases**  
+\`MongoDB\` \`SQLite\` \`Microsoft SQL Server\`
+
+**Tools**  
+\`Git\` \`GitHub\` \`Docker\`
+
+These are technologies I have studied or used in the projects below. My experience varies by technology; please use each repository to see the actual implementation.
+
+## 🚀 Selected Projects
+
+| Project | Overview | Stack |
 |---|---|---|
-| [DevTrack](./projects/devtrack/) | A project and client workspace with authentication, role-aware access, project membership, task assignment, and API integration tests. Still in active development; Netlify deployment is configured, with database connectivity verification and production hardening pending. | React, Node.js, Express, MongoDB |
-| [TaskFlow CLI](./projects/taskflow-cli/) | A command-line task manager with persistent storage, input validation, and unit tests. | Python, SQLite |
-| [Bilingual Mini Language](./projects/bilingual-mini-language/) | A small command interpreter that accepts English and Roman Urdu-style commands and translates supported operations into code-like output. | C++ |
-| [Retail Database Lab](./projects/retail-database-lab/) | SQL Server schema and practice examples covering joins, indexes, transactions, stored procedures, and triggers. | SQL Server, T-SQL |
+| [DevTrack](./projects/devtrack/) | Project/client management application with authentication, role-aware access, project membership, task workflows, and API tests. This folder contains an earlier Node/Express implementation; a separate Floot-based rebuild is in progress. | React, Node.js, Express, MongoDB |
+| [TaskFlow CLI](./projects/taskflow-cli/) | Terminal task manager with persistent SQLite storage, validation, and automated unit tests. | Python, SQLite |
+| [Bilingual Mini Language](./projects/bilingual-mini-language/) | Educational command processor for English and Roman Urdu-style commands, with tokenization, validation, and code-like output generation. | C++ |
+| [Retail Database Lab](./projects/retail-database-lab/) | SQL Server practice database demonstrating relational design, queries, indexes, transactions, stored procedures, and triggers. | SQL Server, T-SQL |
 
-## Skills and tools
+## 📌 Current Learning Goals
 
-**Programming:** C++, Python, Java, JavaScript, SQL  
-**Web:** HTML, CSS, React, Node.js, Express  
-**Data:** MongoDB, SQLite, SQL Server  
-**Tools:** Git, GitHub, Docker, Figma
+- Build reliable full-stack applications with clear API and database design.
+- Improve testing, debugging, and secure authentication practices.
+- Strengthen data structures, algorithms, and object-oriented programming.
 
-These are technologies I've studied or used in projects; my experience level differs across them. The repositories are the best place to see what I've implemented.
-
-## What I'm working on
-
-- Improving DevTrack's API permissions, tests, and frontend workflows.
-- Practising data structures, algorithms, and object-oriented programming.
-- Building a stronger understanding of database design and application architecture.
-
-## Contact
+## 📫 Connect
 
 - [LinkedIn](https://www.linkedin.com/in/maaz-qureshi-348066206/)
 - [GitHub](https://github.com/mqureishi3)
