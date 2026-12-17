@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: devtrack-api
+    runtime: docker
+    dockerfilePath: ./projects/devtrack/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 1d
+      - key: MONGODB_URI
+        sync: false
+      - key: CLIENT_ORIGIN
+        fromService:
+          type: web
+          name: devtrack-web
+          property: host
+
+  - type: web
+    name: devtrack-web
+    runtime: static
+    buildCommand: cd projects/devtrack/frontend && npm install --no-audit --no-fund && npm run build
+    staticPublishPath: ./projects/devtrack/frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://devtrack-api.onrender.com/api
