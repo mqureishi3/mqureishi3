@@ -6,7 +6,7 @@ const { requireAuth } = require("../middleware/auth");
 
 const router = express.Router();
 router.use(requireAuth);
-const validId = value => /^[a-f\d]{24}$/i.test(String(value || ""));
+const validId = value => /^[a-f\\d]{24}$/i.test(String(value || ""));
 
 async function canAccessProject(projectId, user) {
   const filter = { _id: projectId };
@@ -76,7 +76,17 @@ router.patch("/:id", async (req, res, next) => {
     if (!project) return res.status(404).json({ message: "Task not found." });
     const isCreator = task.createdBy.equals(req.user._id);
     const isAssignee = task.assignedTo && task.assignedTo.equals(req.user._id);
-    if (req.user.role !== "admin" && !isCreator && !isAssignee) return res.status(403).json({ message: "You cannot update this task." });
+    if (req.user.role !== "admin" && !isCreator && !isAssignee) {
+      return res.status(403).json({ message: "You cannot update this task." });
+    }
+
+    // Assignees can report progress, but only the creator or an admin can edit task details.
+    if (req.user.role !== "admin" && !isCreator && isAssignee) {
+      const detailFields = ["title", "description", "priority", "dueDate", "assignedTo"];
+      if (detailFields.some(field => Object.prototype.hasOwnProperty.call(req.body, field))) {
+        return res.status(403).json({ message: "Only the task creator or an admin can edit task details." });
+      }
+    }
 
     for (const key of ["title", "description", "status", "priority", "dueDate"]) {
       if (Object.prototype.hasOwnProperty.call(req.body, key)) task[key] = req.body[key];
