@@ -72,6 +72,18 @@ Run `npm test` from the backend directory. Model validation tests run without a 
 
 Protected endpoints expect `Authorization: Bearer <token>`.
 
+## Render deployment
+
+A starter Render Blueprint is included at the repository root in `render.yaml`.
+
+1. Push this repository to GitHub and create a new Blueprint on Render using the repository.
+2. Create a MongoDB database with a managed MongoDB provider and copy its connection string.
+3. In the Render Blueprint environment, provide `MONGODB_URI` for the API service. Render generates `JWT_SECRET`.
+4. Confirm the API service's `CLIENT_ORIGIN` matches the actual static-site URL and the frontend's `VITE_API_URL` matches the actual API URL. If Render assigns different service URLs, update these values and redeploy.
+5. Wait for the API health check at `/api/health`, then create the first admin using the documented one-time setup process. Do not put credentials in source control.
+
+The blueprint is deployment configuration only; it does not mean a live service has been created or tested.
+
 ## Project status
 
 **Portfolio project — active development.** The API and initial React client are implemented, and automated checks cover core model and API behavior. A hosted deployment, production security review, browser end-to-end tests and live demo are not yet available. The frontend currently stores the JWT in localStorage; review the session strategy and deployment configuration before production use.
