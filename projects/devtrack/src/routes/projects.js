@@ -7,7 +7,7 @@ const { requireAuth, requireRole } = require("../middleware/auth");
 const router = express.Router();
 router.use(requireAuth);
 
-const validId = value => /^[a-f\\d]{24}$/i.test(String(value || ""));
+const validId = value => /^[a-f\d]{24}$/i.test(String(value || ""));
 const allowedStatuses = ["planned", "active", "on-hold", "completed"];
 
 async function validateMembers(memberIds) {
