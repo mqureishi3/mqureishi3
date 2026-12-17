@@ -65,6 +65,7 @@ Run `npm test` from the backend directory. Model validation tests run without a 
 | GET | `/api/tasks` | Signed in | List visible tasks |
 | POST | `/api/tasks` | Signed in | Create a task in a visible project |
 | PATCH | `/api/tasks/:id` | Task creator/assignee or admin | Update task |
+| GET | `/api/users` | Admin | List workspace members for project assignment |
 | GET | `/api/clients` | Signed in | List visible clients |
 | POST | `/api/clients` | Signed in | Create client |
 | PATCH | `/api/clients/:id` | Owner/admin | Update client |
