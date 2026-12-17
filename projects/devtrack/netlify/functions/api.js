@@ -18,8 +18,16 @@ const ensureDatabase = async () => {
 const handler = serverless(app);
 module.exports.handler = async (event, context) => {
   context.callbackWaitsForEmptyEventLoop = false;
+
+  // Health checks do not need MongoDB; keep deployment diagnostics independent
+  // from database availability.
+  const requestPath = event.path || event.rawUrl || "";
+  const isHealthCheck = requestPath.endsWith("/api/health");
+
   try {
-    await ensureDatabase();
+    if (!isHealthCheck) {
+      await ensureDatabase();
+    }
     return await handler(event, context);
   } catch (error) {
     console.error("DevTrack function error:", error.message);
