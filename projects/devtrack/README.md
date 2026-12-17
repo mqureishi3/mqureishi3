@@ -1,24 +1,24 @@
 # DevTrack — Client & Project Management API
 
-DevTrack is a portfolio-grade full-stack project management application. Development is staged: the REST API is being built first, followed by a React client.
+DevTrack is a portfolio-grade project management application. The REST API is being developed first; the React client will follow.
 
-## Capabilities implemented so far
+## Implemented
 
 - Account registration and login with bcrypt password hashing
-- JWT authentication and role middleware
-- Admin bootstrap script (public registration cannot assign admin privileges)
-- Project creation and visibility-aware listing/detail endpoints
+- JWT authentication and role-based middleware
+- Separate admin bootstrap script; public registration cannot assign admin privileges
+- Project creation, visibility-aware listing, detail lookup, pagination and search
 - Task creation, listing, and status/priority updates
-- Pagination and status/search filtering for projects
-- Basic security headers, CORS configuration, and authentication rate limiting
+- Security headers, configurable CORS, JSON request-size limit and authentication rate limiting
+- Automated Mongoose model validation tests for users, projects and tasks
 
-## Planned next
+## Next milestones
 
-- Client management
-- Project editing and deletion
-- Task assignment and dashboard summaries
+- Client management and project edit/delete endpoints
+- Task assignment and dashboard summary endpoints
 - React frontend with responsive layouts
-- Automated API tests, CI checks, and deployment guide
+- Integration tests for authenticated API flows
+- Deployment guide and hosted demo
 
 ## Technology
 
@@ -40,6 +40,10 @@ DevTrack is a portfolio-grade full-stack project management application. Develop
 6. Remove the temporary admin variables from your shell, then start the API with `npm run dev`.
 
 The admin setup script creates the account or promotes the matching existing account. Never commit real credentials or your `.env` file.
+
+## Tests
+
+Run `npm test` from this directory. The current suite checks Mongoose model validation and defaults without requiring a running database. Authenticated route integration tests are a future milestone.
 
 ## API overview
 
@@ -64,7 +68,7 @@ Authorization: Bearer <token>
 
 ## Project status
 
-**In progress — backend foundation.** The frontend, client module, assignment workflow, and automated API test suite are not complete yet. No live deployment is claimed.
+**In progress — backend foundation.** The frontend, client module, assignment workflow, integration test suite and deployment are not complete. No live deployment is claimed.
 
 ## License
 
