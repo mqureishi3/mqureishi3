@@ -74,7 +74,18 @@ export default function App() {
     finally { setBusy(false); }
   }
 
-  async function updateProject(project, status) {\n    try { await request("/projects/" + project._id, { method: "PATCH", body: JSON.stringify({ status }) }); await loadWorkspace(); }\n    catch (error) { setNotice(error.message); }\n  }\n\n  async function deleteProject(project) {\n    if (!window.confirm("Delete this project and all its tasks?")) return;\n    try { await request("/projects/" + project._id, { method: "DELETE" }); await loadWorkspace(); setNotice("Project deleted."); }\n    catch (error) { setNotice(error.message); }\n  }\n\n  async function updateTask(task, status) {
+  async function updateProject(project, status) {
+    try { await request("/projects/" + project._id, { method: "PATCH", body: JSON.stringify({ status }) }); await loadWorkspace(); }
+    catch (error) { setNotice(error.message); }
+  }
+
+  async function deleteProject(project) {
+    if (!window.confirm("Delete this project and all its tasks?")) return;
+    try { await request("/projects/" + project._id, { method: "DELETE" }); await loadWorkspace(); setNotice("Project deleted."); }
+    catch (error) { setNotice(error.message); }
+  }
+
+  async function updateTask(task, status) {
     try { await request("/tasks/" + task._id, { method: "PATCH", body: JSON.stringify({ status }) }); await loadWorkspace(); }
     catch (error) { setNotice(error.message); }
   }
