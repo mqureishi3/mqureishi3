@@ -5,6 +5,7 @@ const mongoose = require("mongoose");
 const User = require("../src/models/User");
 const Project = require("../src/models/Project");
 const Task = require("../src/models/Task");
+const Client = require("../src/models/Client");
 
 const id = () => new mongoose.Types.ObjectId();
 
@@ -55,6 +56,13 @@ test("Task applies defaults and requires project and creator", () => {
   const error = incomplete.validateSync();
   assert.ok(error.errors.project);
   assert.ok(error.errors.createdBy);
+});
+
+test("Client requires a name and stores its creator", () => {
+  const client = new Client({ name: "Acme", createdBy: id() });
+  assert.equal(client.validateSync(), undefined);
+  assert.ok(new Client({}).validateSync().errors.name);
+  assert.ok(new Client({ name: "Acme" }).validateSync().errors.createdBy);
 });
 
 test("Task rejects unsupported status and priority values", () => {
