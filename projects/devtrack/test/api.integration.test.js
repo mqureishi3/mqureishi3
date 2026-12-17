@@ -63,7 +63,6 @@ test("authenticated API flows enforce roles, project visibility and task assignm
   assert.equal(adminMembers.status, 200);
   assert.ok(adminMembers.body.items.some(item => item.email === "member@example.test"));
 
-  const memberToken_unused = registration.body.token;
   const memberId = registration.body.user.id;
 
   const forbiddenCreate = await request(app)
