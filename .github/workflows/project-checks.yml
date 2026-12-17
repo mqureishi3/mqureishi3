@@ -1,0 +1,26 @@
+name: Project checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run TaskFlow tests
+        working-directory: projects/taskflow-cli
+        run: python -m unittest discover -s tests -v
+
+  cpp-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile bilingual mini language
+        run: g++ -std=c++17 -Wall -Wextra -pedantic projects/bilingual-mini-language/main.cpp -o bilingual-mini-language
