@@ -1,34 +1,31 @@
-# DevTrack — Client & Project Management API
+# DevTrack — Project & Client Management App
 
-DevTrack is a portfolio-grade project management application. The REST API is being developed first; the React client will follow.
+DevTrack is a full-stack project management application with a REST API and a React dashboard. It demonstrates authentication, role-based access, CRUD workflows, data modeling and automated checks.
 
 ## Implemented
 
-- Account registration and login with bcrypt password hashing
-- JWT authentication and role-based middleware
-- Separate admin bootstrap script; public registration cannot assign admin privileges
+- Member registration and login with bcrypt password hashing and JWT authentication
+- Separate admin bootstrap script; public registration cannot grant admin privileges
 - Project creation, visibility-aware listing, detail lookup, editing, admin deletion, pagination and search
+- Project membership and task assignment restricted to project participants
+- Task creation, listing, status/priority updates and assignment
 - Client create/list/update and admin delete endpoints
-- Task creation, listing, status/priority updates and project-member assignment
+- React dashboard with login/register, project/task/client views and responsive styling
 - Security headers, configurable CORS, JSON request-size limit and authentication rate limiting
-- Automated Mongoose model validation tests for users, projects and tasks
-
-## Next milestones
-
-- Dashboard summary endpoint
-- React frontend with responsive layouts
-- Integration tests for authenticated API flows
-- Deployment guide and hosted demo
+- Mongoose model tests plus authenticated API integration tests using an isolated in-memory MongoDB
 
 ## Technology
 
 - **Backend:** Node.js 20+, Express 4, MongoDB, Mongoose
 - **Authentication:** JSON Web Tokens and bcrypt
 - **Frontend:** React 18, Vite
+- **Testing:** Node test runner, Supertest, mongodb-memory-server
 
 ## Local setup
 
-1. Install Node.js 20+ and run a local MongoDB instance, or obtain a MongoDB connection string.
+### Backend
+
+1. Install Node.js 20+ and run MongoDB locally, or obtain a MongoDB connection string.
 2. Copy `.env.example` to `.env`.
 3. Set `MONGODB_URI` and a unique `JWT_SECRET` of at least 32 characters.
 4. Install dependencies: `npm install`.
@@ -41,9 +38,16 @@ DevTrack is a portfolio-grade project management application. The REST API is be
 
 The admin setup script creates the account or promotes the matching existing account. Never commit real credentials or your `.env` file.
 
+### Frontend
+
+1. Open `frontend/`.
+2. Install dependencies with `npm install`.
+3. Set `VITE_API_URL` to your deployed API URL plus `/api`, or use the default local API URL.
+4. Start the development server with `npm run dev`.
+
 ## Tests
 
-Run `npm test` from this directory. The current suite checks Mongoose model validation and defaults without requiring a running database. Authenticated route integration tests are a future milestone.
+Run `npm test` from the backend directory. Model validation tests run without a database; API integration tests start an isolated in-memory MongoDB instance and exercise registration, role enforcement, project visibility, task assignment and task updates.
 
 ## API overview
 
@@ -56,25 +60,21 @@ Run `npm test` from this directory. The current suite checks Mongoose model vali
 | GET | `/api/projects` | Signed in | List visible projects |
 | POST | `/api/projects` | Admin | Create a project |
 | GET | `/api/projects/:id` | Signed in | Get a visible project |
-| GET | `/api/tasks` | Signed in | List visible tasks |
 | PATCH | `/api/projects/:id` | Project creator/admin | Update project |
 | DELETE | `/api/projects/:id` | Admin | Delete project and its tasks |
-| GET | `/api/clients` | Signed in | List clients |
+| GET | `/api/tasks` | Signed in | List visible tasks |
+| POST | `/api/tasks` | Signed in | Create a task in a visible project |
+| PATCH | `/api/tasks/:id` | Task creator/assignee or admin | Update task |
+| GET | `/api/clients` | Signed in | List visible clients |
 | POST | `/api/clients` | Signed in | Create client |
 | PATCH | `/api/clients/:id` | Owner/admin | Update client |
 | DELETE | `/api/clients/:id` | Admin | Delete client |
-| POST | `/api/tasks` | Signed in | Create a task in a visible project |
-| PATCH | `/api/tasks/:id` | Task creator/assignee or admin | Update task details/status/assignee |
 
-Protected endpoints expect an authorization header:
-
-```http
-Authorization: Bearer <token>
-```
+Protected endpoints expect `Authorization: Bearer <token>`.
 
 ## Project status
 
-**In progress — backend foundation.** The frontend has an initial working UI; automated browser tests, authenticated API integration tests, deployment configuration and a hosted demo are still outstanding. No live deployment is claimed.
+**Portfolio project — active development.** The API and initial React client are implemented, and automated checks cover core model and API behavior. A hosted deployment, production security review, browser end-to-end tests and live demo are not yet available. The frontend currently stores the JWT in localStorage; review the session strategy and deployment configuration before production use.
 
 ## License
 
