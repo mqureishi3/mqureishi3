@@ -22,16 +22,16 @@
 ## 🧰 Technologies
 
 **Languages**  
-\`C++\` \`Python\` \`JavaScript\` \`SQL\`
+`C++` `Python` `JavaScript` `SQL`
 
 **Web development**  
-\`HTML\` \`CSS\` \`React\` \`Node.js\` \`Express\`
+`HTML` `CSS` `React` `Node.js` `Express`
 
 **Databases**  
-\`MongoDB\` \`SQLite\` \`Microsoft SQL Server\`
+`MongoDB` `SQLite` `Microsoft SQL Server`
 
 **Tools**  
-\`Git\` \`GitHub\` \`Docker\`
+`Git` `GitHub` `Docker`
 
 These are technologies I have studied or used in the projects below. My experience varies by technology; please use each repository to see the actual implementation.
 
