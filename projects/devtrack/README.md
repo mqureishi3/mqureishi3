@@ -7,15 +7,15 @@ DevTrack is a portfolio-grade project management application. The REST API is be
 - Account registration and login with bcrypt password hashing
 - JWT authentication and role-based middleware
 - Separate admin bootstrap script; public registration cannot assign admin privileges
-- Project creation, visibility-aware listing, detail lookup, pagination and search
-- Task creation, listing, and status/priority updates
+- Project creation, visibility-aware listing, detail lookup, editing, admin deletion, pagination and search
+- Client create/list/update and admin delete endpoints
+- Task creation, listing, status/priority updates and project-member assignment
 - Security headers, configurable CORS, JSON request-size limit and authentication rate limiting
 - Automated Mongoose model validation tests for users, projects and tasks
 
 ## Next milestones
 
-- Client management and project edit/delete endpoints
-- Task assignment and dashboard summary endpoints
+- Dashboard summary endpoint
 - React frontend with responsive layouts
 - Integration tests for authenticated API flows
 - Deployment guide and hosted demo
@@ -57,8 +57,14 @@ Run `npm test` from this directory. The current suite checks Mongoose model vali
 | POST | `/api/projects` | Admin | Create a project |
 | GET | `/api/projects/:id` | Signed in | Get a visible project |
 | GET | `/api/tasks` | Signed in | List visible tasks |
+| PATCH | `/api/projects/:id` | Project creator/admin | Update project |
+| DELETE | `/api/projects/:id` | Admin | Delete project and its tasks |
+| GET | `/api/clients` | Signed in | List clients |
+| POST | `/api/clients` | Signed in | Create client |
+| PATCH | `/api/clients/:id` | Owner/admin | Update client |
+| DELETE | `/api/clients/:id` | Admin | Delete client |
 | POST | `/api/tasks` | Signed in | Create a task in a visible project |
-| PATCH | `/api/tasks/:id` | Task creator/assignee or admin | Update task details/status |
+| PATCH | `/api/tasks/:id` | Task creator/assignee or admin | Update task details/status/assignee |
 
 Protected endpoints expect an authorization header:
 
