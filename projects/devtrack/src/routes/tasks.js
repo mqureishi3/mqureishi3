@@ -6,7 +6,7 @@ const { requireAuth } = require("../middleware/auth");
 
 const router = express.Router();
 router.use(requireAuth);
-const validId = value => /^[a-f\\d]{24}$/i.test(String(value || ""));
+const validId = value => /^[a-f\d]{24}$/i.test(String(value || ""));
 
 async function canAccessProject(projectId, user) {
   const filter = { _id: projectId };
