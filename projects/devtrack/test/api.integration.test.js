@@ -106,6 +106,47 @@ test("authenticated API flows enforce roles, project visibility and task assignm
   assert.equal(memberUpdatesOwnAssignedTask.status, 200);
   assert.equal(memberUpdatesOwnAssignedTask.body.task.status, "in-progress");
 
+  const secondRegistration = await request(app).post("/api/auth/register").send({
+    name: "Second Member",
+    email: "second-member@example.test",
+    password: "second-member-password-123"
+  });
+  assert.equal(secondRegistration.status, 201);
+  const secondMemberId = secondRegistration.body.user.id;
+  const secondMemberToken = secondRegistration.body.token;
+
+  const replaceProjectMembers = await request(app)
+    .patch("/api/projects/" + projectId)
+    .set("Authorization", "Bearer " + adminToken)
+    .send({ members: [secondMemberId] });
+  assert.equal(replaceProjectMembers.status, 200);
+  assert.deepEqual(
+    replaceProjectMembers.body.project.members.map(member => member.toString()),
+    [secondMemberId]
+  );
+
+  const removedMemberCannotSeeProject = await request(app)
+    .get("/api/projects/" + projectId)
+    .set("Authorization", "Bearer " + memberToken);
+  assert.equal(removedMemberCannotSeeProject.status, 404);
+
+  const addedMemberCanSeeProject = await request(app)
+    .get("/api/projects/" + projectId)
+    .set("Authorization", "Bearer " + secondMemberToken);
+  assert.equal(addedMemberCanSeeProject.status, 200);
+
+  const invalidMemberUpdate = await request(app)
+    .patch("/api/projects/" + projectId)
+    .set("Authorization", "Bearer " + adminToken)
+    .send({ members: ["not-an-object-id"] });
+  assert.equal(invalidMemberUpdate.status, 400);
+
+  const projectAfterInvalidMemberUpdate = await Project.findById(projectId);
+  assert.deepEqual(
+    projectAfterInvalidMemberUpdate.members.map(member => member.toString()),
+    [secondMemberId]
+  );
+
   const invalidProjectId = await request(app)
     .get("/api/projects/not-an-object-id")
     .set("Authorization", "Bearer " + memberToken);
