@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
-const emptyForms = { project: { name: "", description: "", clientName: "" }, task: { title: "", projectId: "", assignedTo: "" }, client: { name: "", company: "", email: "" } };
+const emptyForms = { project: { name: "", description: "", clientName: "", members: [] }, task: { title: "", projectId: "", assignedTo: "" }, client: { name: "", company: "", email: "" } };
 
 export default function App() {
   const [token, setToken] = useState(() => localStorage.getItem("devtrack_token") || "");
@@ -12,6 +12,7 @@ export default function App() {
   const [projects, setProjects] = useState([]);
   const [tasks, setTasks] = useState([]);
   const [clients, setClients] = useState([]);
+  const [users, setUsers] = useState([]);
   const [forms, setForms] = useState(emptyForms);
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
@@ -40,6 +41,11 @@ export default function App() {
     });
   }, [token]);
 
+  useEffect(() => {
+    if (!token || user?.role !== "admin") { setUsers([]); return; }
+    request("/users").then(data => setUsers(data.items || [])).catch(error => setNotice(error.message));
+  }, [token, user?.role]);
+
   const stats = useMemo(() => ({
     projects: projects.length,
     active: projects.filter(p => p.status === "active").length,
@@ -59,7 +65,7 @@ export default function App() {
 
   function logout() {
     localStorage.removeItem("devtrack_token"); setToken(""); setUser(null);
-    setProjects([]); setTasks([]); setClients([]); setNotice("");
+    setProjects([]); setTasks([]); setClients([]); setUsers([]); setNotice("");
   }
 
   async function createItem(type, event) {
@@ -132,7 +138,7 @@ export default function App() {
           </section>
           <section className="panel"><div className="panel-heading"><div><p className="eyebrow">LATEST ACTIVITY</p><h2>Recent tasks</h2></div><button className="subtle-button" onClick={() => setTab("Tasks")}>View all</button></div><TaskList tasks={tasks.slice(0, 5)} onStatus={updateTask} /></section>
         </>}
-        {tab === "Projects" && <><section className="panel"><div className="panel-heading"><div><p className="eyebrow">PORTFOLIO</p><h2>Your projects</h2></div><span className="count">{projects.length} total</span></div><div className="card-grid">{projects.map(p => <article className="item-card" key={p._id}><div className="item-top"><span className="project-icon">▦</span><span className={`status ${p.status}`}>{p.status}</span></div><h3>{p.name}</h3><p>{p.description || "No description added yet."}</p><small>{p.clientName || "No client"} · {p.members?.length || 0} members</small><div className="card-actions">{(user.role === "admin" || p.createdBy?.id === user.id || p.createdBy?._id === user.id) && <select aria-label={"Status for " + p.name} value={p.status} onChange={e => updateProject(p, e.target.value)}><option value="planned">Planned</option><option value="active">Active</option><option value="on-hold">On hold</option><option value="completed">Completed</option></select>}{user.role === "admin" && <button className="danger-button" onClick={() => deleteProject(p)}>Delete</button>}</div></article>)}</div></section>{user.role === "admin" && <section className="panel form-panel"><h2>New project</h2><form className="inline-form" onSubmit={e => createItem("project", e)}><input required placeholder="Project name" value={forms.project.name} onChange={e => setForms({ ...forms, project: { ...forms.project, name: e.target.value } })} /><input placeholder="Client name" value={forms.project.clientName} onChange={e => setForms({ ...forms, project: { ...forms.project, clientName: e.target.value } })} /><button disabled={busy}>Add project</button></form></section>}</>}
+        {tab === "Projects" && <><section className="panel"><div className="panel-heading"><div><p className="eyebrow">PORTFOLIO</p><h2>Your projects</h2></div><span className="count">{projects.length} total</span></div><div className="card-grid">{projects.map(p => <article className="item-card" key={p._id}><div className="item-top"><span className="project-icon">▦</span><span className={`status ${p.status}`}>{p.status}</span></div><h3>{p.name}</h3><p>{p.description || "No description added yet."}</p><small>{p.clientName || "No client"} · {p.members?.length || 0} members</small><div className="card-actions">{(user.role === "admin" || p.createdBy?.id === user.id || p.createdBy?._id === user.id) && <select aria-label={"Status for " + p.name} value={p.status} onChange={e => updateProject(p, e.target.value)}><option value="planned">Planned</option><option value="active">Active</option><option value="on-hold">On hold</option><option value="completed">Completed</option></select>}{user.role === "admin" && <button className="danger-button" onClick={() => deleteProject(p)}>Delete</button>}</div></article>)}</div></section>{user.role === "admin" && <section className="panel form-panel"><h2>New project</h2><form className="inline-form" onSubmit={e => createItem("project", e)}><input required placeholder="Project name" value={forms.project.name} onChange={e => setForms({ ...forms, project: { ...forms.project, name: e.target.value } })} /><input placeholder="Client name" value={forms.project.clientName} onChange={e => setForms({ ...forms, project: { ...forms.project, clientName: e.target.value } })} /><select multiple aria-label="Project members" value={forms.project.members} onChange={e => setForms({ ...forms, project: { ...forms.project, members: Array.from(e.target.selectedOptions, option => option.value) } })}>{users.filter(member => member.role === "member").map(member => <option key={member._id} value={member._id}>{member.name} ({member.email})</option>)}</select><button disabled={busy}>Add project</button></form></section>}</>}
         {tab === "Tasks" && <section className="panel"><div className="panel-heading"><div><p className="eyebrow">EXECUTION</p><h2>Task board</h2></div><span className="count">{tasks.length} tasks</span></div><TaskList tasks={tasks} onStatus={updateTask} /><form className="inline-form task-form" onSubmit={e => createItem("task", e)}><input required placeholder="What needs to be done?" value={forms.task.title} onChange={e => setForms({ ...forms, task: { ...forms.task, title: e.target.value } })} /><select required value={forms.task.projectId} onChange={e => setForms({ ...forms, task: { ...forms.task, projectId: e.target.value, assignedTo: "" } })}><option value="">Choose project</option>{projects.map(p => <option key={p._id} value={p._id}>{p.name}</option>)}</select>{selectedProject && <select value={forms.task.assignedTo} onChange={e => setForms({ ...forms, task: { ...forms.task, assignedTo: e.target.value } })}><option value="">Unassigned</option>{[...(selectedProject.members || []), selectedProject.createdBy].filter(Boolean).map(member => <option key={member._id || member.id} value={member._id || member.id}>{member.name} ({member.email})</option>)}</select>}<button disabled={busy || !projects.length}>Add task</button></form></section>}
         {tab === "Clients" && <section className="panel"><div className="panel-heading"><div><p className="eyebrow">RELATIONSHIPS</p><h2>Clients</h2></div><span className="count">{clients.length} clients</span></div><div className="card-grid">{clients.map(c => <article className="item-card" key={c._id}><span className="client-avatar">{c.name.slice(0,1).toUpperCase()}</span><h3>{c.name}</h3><p>{c.company || "Independent client"}</p><small>{c.email || "No email provided"}</small></article>)}</div><form className="inline-form task-form" onSubmit={e => createItem("client", e)}><input required placeholder="Client name" value={forms.client.name} onChange={e => setForms({ ...forms, client: { ...forms.client, name: e.target.value } })} /><input placeholder="Company" value={forms.client.company} onChange={e => setForms({ ...forms, client: { ...forms.client, company: e.target.value } })} /><input type="email" placeholder="Email" value={forms.client.email} onChange={e => setForms({ ...forms, client: { ...forms.client, email: e.target.value } })} /><button disabled={busy}>Add client</button></form></section>}
         <footer>DevTrack <span>·</span> Built to keep good work moving.</footer>
