@@ -28,7 +28,7 @@ router.post("/", async (req, res, next) => {
 
 router.patch("/:id", async (req, res, next) => {
   try {
-    if (!/^[a-f\\d]{24}$/i.test(req.params.id)) return res.status(400).json({ message: "Invalid client id." });
+    if (!/^[a-f\d]{24}$/i.test(req.params.id)) return res.status(400).json({ message: "Invalid client id." });
     const filter = { _id: req.params.id };
     if (req.user.role !== "admin") filter.createdBy = req.user._id;
     const client = await Client.findOne(filter);
@@ -43,7 +43,7 @@ router.patch("/:id", async (req, res, next) => {
 
 router.delete("/:id", requireRole("admin"), async (req, res, next) => {
   try {
-    if (!/^[a-f\\d]{24}$/i.test(req.params.id)) return res.status(400).json({ message: "Invalid client id." });
+    if (!/^[a-f\d]{24}$/i.test(req.params.id)) return res.status(400).json({ message: "Invalid client id." });
     const client = await Client.findByIdAndDelete(req.params.id);
     if (!client) return res.status(404).json({ message: "Client not found." });
     res.json({ message: "Client deleted." });
