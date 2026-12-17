@@ -46,9 +46,22 @@ router.post("/", async (req, res, next) => {
     if (!validId(projectId)) return res.status(400).json({ message: "A valid projectId is required." });
     const project = await canAccessProject(projectId, req.user);
     if (!project) return res.status(404).json({ message: "Project not found." });
+
+    let assignedTo = null;
+    if (req.body.assignedTo) {
+      if (!validId(req.body.assignedTo)) return res.status(400).json({ message: "Invalid assignee id." });
+      const assignee = await User.findById(req.body.assignedTo).select("_id");
+      if (!assignee) return res.status(400).json({ message: "Assignee does not exist." });
+      const isProjectMember = project.members.some(memberId => memberId.equals(assignee._id));
+      if (!project.createdBy.equals(assignee._id) && !isProjectMember) {
+        return res.status(400).json({ message: "Assignee must belong to the project." });
+      }
+      assignedTo = assignee._id;
+    }
+
     const task = await Task.create({
       title, description: req.body.description || "", priority: req.body.priority || "medium",
-      dueDate: req.body.dueDate || null, project: project._id, createdBy: req.user._id
+      dueDate: req.body.dueDate || null, project: project._id, createdBy: req.user._id, assignedTo
     });
     res.status(201).json({ task });
   } catch (error) { next(error); }
