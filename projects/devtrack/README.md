@@ -73,17 +73,19 @@ Run `npm test` from the backend directory. Model validation tests run without a 
 
 Protected endpoints expect `Authorization: Bearer <token>`.
 
-## Render deployment
+## Free-tier deployment (no paid services)
 
-A starter Render Blueprint is included at the repository root in `render.yaml`.
+The repository includes a Render Blueprint at the root. The API service is explicitly pinned to Render's **Free** compute plan; the frontend is a free static site.
 
-1. Push this repository to GitHub and create a new Blueprint on Render using the repository.
-2. Create a MongoDB database with a managed MongoDB provider and copy its connection string.
-3. In the Render Blueprint environment, provide `MONGODB_URI` for the API service. Render generates `JWT_SECRET`.
+1. Create a free MongoDB Atlas cluster (M0) and configure its database user and network access in Atlas. The free cluster has 512 MB storage and other usage limits.
+2. Create a new Blueprint on Render using this GitHub repository. Keep the API service on the Free plan.
+3. In the Render dashboard, set the API service's `MONGODB_URI` to the Atlas connection string. Render generates `JWT_SECRET`.
 4. Confirm the API service's `CLIENT_ORIGIN` matches the actual static-site URL and the frontend's `VITE_API_URL` matches the actual API URL. If Render assigns different service URLs, update these values and redeploy.
 5. Wait for the API health check at `/api/health`, then create the first admin using the documented one-time setup process. Do not put credentials in source control.
 
-The blueprint is deployment configuration only; it does not mean a live service has been created or tested.
+**Free-tier trade-offs:** Render Free web services spin down after 15 minutes without inbound traffic and can take about a minute to wake. The 750 monthly free instance hours are shared across free web services in the workspace. Free services are intended for demos and hobby projects, not production workloads. Atlas M0 has 0.5 GB storage and throughput limits. These free tiers are sufficient for a portfolio demo, not a guarantee of always-on hosting or production reliability. Do not upgrade to a paid plan or add paid services.
+
+The blueprint is deployment configuration only; it does not mean a live service has been created or tested. If free-tier limits are reached, stop and reassess rather than upgrading.
 
 ## Project status
 
