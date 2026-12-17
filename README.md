@@ -14,7 +14,7 @@ I'm a CS student working on practical software projects to strengthen my program
 
 | Project | What I've built / explored | Technologies |
 |---|---|---|
-| [DevTrack](./projects/devtrack/) | A project and client workspace with authentication, role-aware access, project membership, task assignment, and API integration tests. Still in active development; deployment and production hardening remain outstanding. | React, Node.js, Express, MongoDB |
+| [DevTrack](./projects/devtrack/) | A project and client workspace with authentication, role-aware access, project membership, task assignment, and API integration tests. Still in active development; Netlify deployment is configured, with database connectivity verification and production hardening pending. | React, Node.js, Express, MongoDB |
 | [TaskFlow CLI](./projects/taskflow-cli/) | A command-line task manager with persistent storage, input validation, and unit tests. | Python, SQLite |
 | [Bilingual Mini Language](./projects/bilingual-mini-language/) | A small command interpreter that accepts English and Roman Urdu-style commands and translates supported operations into code-like output. | C++ |
 | [Retail Database Lab](./projects/retail-database-lab/) | SQL Server schema and practice examples covering joins, indexes, transactions, stored procedures, and triggers. | SQL Server, T-SQL |
