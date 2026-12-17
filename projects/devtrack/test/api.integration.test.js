@@ -1,0 +1,106 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const mongoose = require("mongoose");
+const jwt = require("jsonwebtoken");
+const request = require("supertest");
+const { MongoMemoryServer } = require("mongodb-memory-server");
+
+process.env.JWT_SECRET = "integration-test-secret-that-is-at-least-32-characters";
+process.env.NODE_ENV = "test";
+
+const app = require("../src/app");
+const User = require("../src/models/User");
+const Project = require("../src/models/Project");
+const Task = require("../src/models/Task");
+
+let mongo;
+let admin;
+let adminToken;
+
+function tokenFor(user) {
+  return jwt.sign(
+    { sub: user._id.toString(), role: user.role },
+    process.env.JWT_SECRET,
+    { expiresIn: "10m" }
+  );
+}
+
+test("authenticated API flows enforce roles, project visibility and task assignment", async () => {
+  mongo = await MongoMemoryServer.create();
+  await mongoose.connect(mongo.getUri());
+  await Promise.all([User.syncIndexes(), Project.syncIndexes(), Task.syncIndexes()]);
+
+  admin = await User.create({
+    name: "Workspace Admin",
+    email: "admin@example.test",
+    password: "test-password-123",
+    role: "admin"
+  });
+  adminToken = tokenFor(admin);
+
+  const unauthorized = await request(app).get("/api/projects");
+  assert.equal(unauthorized.status, 401);
+
+  const registration = await request(app).post("/api/auth/register").send({
+    name: "Project Member",
+    email: "member@example.test",
+    password: "member-password-123",
+    role: "admin"
+  });
+  assert.equal(registration.status, 201);
+  assert.equal(registration.body.user.role, "member");
+  assert.ok(registration.body.token);
+  const memberToken = registration.body.token;
+  const memberId = registration.body.user.id;
+
+  const forbiddenCreate = await request(app)
+    .post("/api/projects")
+    .set("Authorization", "Bearer " + memberToken)
+    .send({ name: "Not allowed" });
+  assert.equal(forbiddenCreate.status, 403);
+
+  const projectResponse = await request(app)
+    .post("/api/projects")
+    .set("Authorization", "Bearer " + adminToken)
+    .send({ name: "Integration Project", members: [memberId], status: "active" });
+  assert.equal(projectResponse.status, 201);
+  const projectId = projectResponse.body.project._id;
+
+  const visibleProjects = await request(app)
+    .get("/api/projects")
+    .set("Authorization", "Bearer " + memberToken);
+  assert.equal(visibleProjects.status, 200);
+  assert.equal(visibleProjects.body.items.length, 1);
+  assert.equal(visibleProjects.body.items[0]._id, projectId);
+
+  const taskResponse = await request(app)
+    .post("/api/tasks")
+    .set("Authorization", "Bearer " + adminToken)
+    .send({ title: "Verify API workflow", projectId, assignedTo: memberId });
+  assert.equal(taskResponse.status, 201);
+  assert.equal(taskResponse.body.task.assignedTo.toString(), memberId.toString());
+
+  const memberTasks = await request(app)
+    .get("/api/tasks")
+    .set("Authorization", "Bearer " + memberToken);
+  assert.equal(memberTasks.status, 200);
+  assert.equal(memberTasks.body.items.length, 1);
+  assert.equal(memberTasks.body.items[0].title, "Verify API workflow");
+
+  const memberUpdatesOwnAssignedTask = await request(app)
+    .patch("/api/tasks/" + taskResponse.body.task._id)
+    .set("Authorization", "Bearer " + memberToken)
+    .send({ status: "in-progress" });
+  assert.equal(memberUpdatesOwnAssignedTask.status, 200);
+  assert.equal(memberUpdatesOwnAssignedTask.body.task.status, "in-progress");
+
+  const invalidProjectId = await request(app)
+    .get("/api/projects/not-an-object-id")
+    .set("Authorization", "Bearer " + memberToken);
+  assert.equal(invalidProjectId.status, 400);
+});
+
+test.after(async () => {
+  if (mongoose.connection.readyState !== 0) await mongoose.disconnect();
+  if (mongo) await mongo.stop();
+});
